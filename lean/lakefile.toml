@@ -1,0 +1,6 @@
+name = "falcon512_spec"
+version = "0.1.0"
+defaultTargets = ["Falcon512Spec"]
+
+[[lean_lib]]
+name = "Falcon512Spec"

@@ -1,0 +1,6 @@
+/harness/target/
+/upstream/
+/lean/.lake/
+DRAFTS.md
+*.swp
+.DS_Store

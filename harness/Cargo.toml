@@ -1,0 +1,10 @@
+[package]
+name = "falcon512-diff-fuzz"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+solana-falcon512 = { path = "../upstream/solana-falcon512" }
+
+[build-dependencies]
+cc = "1"
