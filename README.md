@@ -2,7 +2,7 @@
 
 ![Falcon-512 Differential Fuzzing Receipt Card](assets/falcon512-diff-fuzz-card.png)
 
-I built this differential fuzzing harness and Lean 4 formal specification to cross-check four unmodified Falcon-512 / FN-DSA verifiers relevant to Solana's post-quantum ecosystem:
+I built this differential fuzzing harness to cross-check four unmodified Falcon-512 / FN-DSA verifiers relevant to Solana's post-quantum ecosystem. A separate Lean 4 specification covers a small model of Falcon's number checks:
 
 1. **PQClean Round 3** (`falcon-512` compact + `falcon-padded-512`, commit `0586a824`)
 2. **Blueshift / Squads mainnet verifier** (`blueshift-gg/solana-falcon512` `0ee114f6` + `vector-falcon512` `57eda6bd`)
@@ -50,7 +50,9 @@ Exact hex reproducers for all boundary vectors (`B1`-`B9`) are saved in [`reprod
 - Integer overflow bounds (`i64` vs `u32` for centered norm, `B_INF = 840`, and Golomb bound)
 - Centered mod-`q` (`q = 12289`) bounds, congruence, injectivity, and square bound
 - Signature/pubkey header injectivity (`0x39`, `0x09`)
-- Canonical Golomb-Rice coefficient uniqueness plus explicit formal counterexamples for `-0` malleability and `mod q` wraparound.
+- Uniqueness of the (sign, magnitude) pair for a coefficient, plus explicit formal counterexamples for `-0` malleability and `mod q` wraparound
+
+The theorems describe a small specification that I wrote. They aren't connected to the four verifiers or the fuzzing harness, and they don't model the Golomb-Rice bit stream.
 
 ## Reproduce Locally
 
