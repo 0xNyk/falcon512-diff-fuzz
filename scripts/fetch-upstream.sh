@@ -44,4 +44,87 @@ for rel in \
   fi
 done
 
+# fd_ballet_base.h includes "../util/fd_util.h", so the harness build also needs the
+# Firedancer src/util headers at the same pinned commit. Headers only; no util sources
+# are compiled. Two includes are commented out upstream and do not exist at this commit.
+FD_UTIL_DIR="$UPSTREAM_DIR/firedancer-9446/src/util"
+FD_UTIL_RAW="https://raw.githubusercontent.com/firedancer-io/firedancer/0db222e13ad92c85ad85cd70e82b30fba3199249/src/util"
+for rel in alloc/fd_alloc.h \
+  archive/fd_ar.h \
+  archive/fd_tar.h \
+  bits/fd_bits.h \
+  bits/fd_bits_find_lsb.h \
+  bits/fd_bits_find_msb.h \
+  bits/fd_bits_tg.h \
+  bits/fd_float.h \
+  bits/fd_sat.h \
+  bits/fd_uwide.h \
+  checkpt/fd_checkpt.h \
+  cstr/fd_cstr.h \
+  env/fd_env.h \
+  fd_util.h \
+  fd_util_base.h \
+  hist/fd_histf.h \
+  io/fd_io.h \
+  log/fd_log.h \
+  math/fd_fxp.h \
+  math/fd_sqrt.h \
+  math/fd_stat.h \
+  net/fd_eth.h \
+  net/fd_igmp.h \
+  net/fd_ip4.h \
+  net/fd_pcap.h \
+  net/fd_pcapng.h \
+  net/fd_udp.h \
+  pod/fd_pod.h \
+  rng/fd_rng.h \
+  sandbox/fd_sandbox.h \
+  sanitize/fd_asan.h \
+  sanitize/fd_backtrace.h \
+  sanitize/fd_fuzz.h \
+  sanitize/fd_msan.h \
+  sanitize/fd_sanitize.h \
+  sanitize/fd_tsa.h \
+  scratch/fd_scratch.h \
+  shmem/fd_shmem.h \
+  simd/fd_avx.h \
+  simd/fd_avx512.h \
+  simd/fd_avx512_wwb.h \
+  simd/fd_avx512_wwh.h \
+  simd/fd_avx512_wwi.h \
+  simd/fd_avx512_wwl.h \
+  simd/fd_avx512_wwu.h \
+  simd/fd_avx512_wwv.h \
+  simd/fd_avx_wb.h \
+  simd/fd_avx_wc.h \
+  simd/fd_avx_wd.h \
+  simd/fd_avx_wf.h \
+  simd/fd_avx_wh.h \
+  simd/fd_avx_wi.h \
+  simd/fd_avx_wl.h \
+  simd/fd_avx_ws.h \
+  simd/fd_avx_wu.h \
+  simd/fd_avx_wv.h \
+  simd/fd_sse.h \
+  simd/fd_sse_vb.h \
+  simd/fd_sse_vc.h \
+  simd/fd_sse_vd.h \
+  simd/fd_sse_vf.h \
+  simd/fd_sse_vi.h \
+  simd/fd_sse_vl.h \
+  simd/fd_sse_vu.h \
+  simd/fd_sse_vv.h \
+  spad/fd_spad.h \
+  tile/fd_tile.h \
+  tmpl/fd_sort.c \
+  tpool/fd_map_reduce.h \
+  tpool/fd_tpool.h \
+  wksp/fd_wksp.h; do
+  dest="$FD_UTIL_DIR/$rel"
+  if [ ! -f "$dest" ]; then
+    mkdir -p "$(dirname "$dest")"
+    curl -fsSL "$FD_UTIL_RAW/$rel" -o "$dest"
+  fi
+done
+
 echo "All pinned upstream sources ready in $UPSTREAM_DIR"
