@@ -1074,7 +1074,7 @@ fn main() {
         total_fuzz, elapsed, bs_vs_pqp_div, fd_o2_vs_o3_div, fd_vs_pqc_div, fndsa_avx2_vs_port_div, fuzz_any_false_accept
     );
 
-    // Save structured JSON report to /workspace/falcon512-diff-fuzz/results.json
+    // Save structured JSON report to results.json in the repository root
     let json = format!(
 r#"{{
   "elapsed_sec": {:.3},
@@ -1146,7 +1146,18 @@ r#"{{
         total_fuzz, bs_vs_pqp_div, fd_o2_vs_o3_div, fd_vs_pqc_div, fndsa_avx2_vs_port_div, fuzz_any_false_accept,
     );
 
-    let mut f = File::create("/workspace/falcon512-diff-fuzz/results.json").unwrap();
+    // Output paths are resolved from the repository root so the harness runs from any checkout location.
+    // FALCON_FUZZ_OUT_DIR overrides the destination directory.
+    let out_dir = std::env::var_os("FALCON_FUZZ_OUT_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| {
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("..")
+                .to_path_buf()
+        });
+    let results_path = out_dir.join("results.json");
+    let reproducers_path = out_dir.join("reproducers.txt");
+    let mut f = File::create(&results_path).unwrap();
     f.write_all(json.as_bytes()).unwrap();
 
     // Also save deterministic minimal hex reproducers for any discovered divergences
@@ -1193,7 +1204,7 @@ sig_compact_hex={}
 
 ", rpk, rmsg, rcsig));
     }
-    let mut rf = File::create("/workspace/falcon512-diff-fuzz/reproducers.txt").unwrap();
+    let mut rf = File::create(&reproducers_path).unwrap();
     rf.write_all(repro.as_bytes()).unwrap();
-    println!("Saved /workspace/falcon512-diff-fuzz/results.json and reproducers.txt");
+    println!("Saved {} and {}", results_path.display(), reproducers_path.display());
 }
